@@ -1,4 +1,4 @@
-FROM php:8.5
+FROM php:8.6
 
 RUN apt-get update -y \
     && apt-get install -y --no-install-recommends \
