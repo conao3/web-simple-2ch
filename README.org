@@ -1,100 +1,47 @@
 #+title: web-simple-2ch
 #+author: conao3
-#+date: <2020-03-20 Fri>
 
 #+html: <p align="center"><img src="docs/assets/banner.png" alt="web-simple-2ch: A simple 2ch-style bulletin board written in PHP" width="880"></p>
 #+html: <p align="center"><strong>A simple 2ch-style bulletin board written in PHP</strong></p>
 #+html: <p align="center"><a href="LICENSE"><img src="https://img.shields.io/github/license/conao3/web-simple-2ch" alt="License"></a> <a href="https://github.com/conao3/web-simple-2ch/stargazers"><img src="https://img.shields.io/github/stars/conao3/web-simple-2ch?style=flat" alt="GitHub stars"></a></p>
-#+html: <p align="center"><a href="#overview">Overview</a> | <a href="#getting-started">Getting Started</a> | <a href="#contributing">Contributing</a> | <a href="#license">License</a></p>
+#+html: <p align="center"><a href="#getting-started">Getting Started</a> | <a href="#architecture">Architecture</a> | <a href="#license">License</a></p>
 #+html: <h1>web-simple-2ch</h1>
 
-* Overview
+Building a classic text bulletin board from scratch is a focused way to practice HTTP routing, HTML templating, and SQL persistence in PHP. =web-simple-2ch= implements a minimal 2ch-style thread and reply board using PHP 8.5, Twig, =simple-routing=, =tetosql=, and =phpdotenv=.
 
-A simple 2ch-style bulletin board built with PHP. This project serves as a hands-on study of web application development, following the excellent tutorial series by [[https://github.com/zonuexe][tadsan]].
-
-** Features
-
-- Lightweight bulletin board system
-- Docker-based development environment
-- Twig templating engine
-- Simple routing with [[https://github.com/zonuexe/simple-routing][simple-routing]]
-- Clean, maintainable code structure
-
-* Requirements
-
-- Docker and Docker Compose
-- PHP 8.3 or later (for local development without Docker)
-- Composer
+[[file:images/top.png]]
 
 * Getting Started
 
-** Using Docker (Recommended)
+** Docker Compose
 
-Clone the repository:
+Start the application stack and open =http://localhost:3939=:
 
-#+begin_src sh
+#+begin_src shell
 git clone https://github.com/conao3/web-simple-2ch.git
 cd web-simple-2ch
-#+end_src
-
-Start the development server:
-
-#+begin_src sh
 docker-compose up -d
 #+end_src
 
-Open your browser and navigate to =http://localhost:3939=.
+** Local PHP Setup
 
-[[./images/top.png]]
+Create a =.env= file with your database connection string (=DB_DSN=), then install dependencies:
 
-The top page in a local run. The greeting changes with the time of day.
-
-** Local Development
-
-Install dependencies:
-
-#+begin_src sh
+#+begin_src shell
+echo 'DB_DSN=sqlite:db.sqlite3' > .env
 composer install
 #+end_src
 
-Configure your environment by copying =.env.example= to =.env= and updating the values as needed.
+* Architecture
 
-* Project Structure
-
-#+begin_example
-web-simple-2ch/
-├── docker/          # Docker configuration files
-├── public/          # Web root directory
-│   └── index.php    # Application entry point
-├── src/             # Application source code
-├── tests/           # Test files
-├── composer.json    # PHP dependencies
-└── docker-compose.yml
-#+end_example
-
-* Acknowledgments
-
-This project is based on the tutorial series by [[https://github.com/zonuexe][tadsan]]:
-
-- [[https://qiita.com/tadsan/items/cdbbb5b08591af2b110d][Part 1: Getting Started]]
-- [[https://qiita.com/tadsan/items/adaade6b675ac344f373][Part 2: Building the Foundation]]
-- [[https://qiita.com/tadsan/items/b4f6e9d90e5c1e40c498][Part 3: Adding Features]]
-- [[https://qiita.com/tadsan/items/9de85bb5b8b3ba5e7609][Part 4: Final Touches]]
-
-The original code from the tutorial is distributed under WTFPL.
-
-* Contributing
-
-Contributions are welcome. Feel free to open an issue for bug reports, feature requests, or questions. Pull requests are appreciated.
+| Component        | Role                                              |
+|------------------+---------------------------------------------------|
+| PHP 8.5          | Core runtime for request handling and board logic |
+| Twig             | Server-side HTML template rendering               |
+| =simple-routing= | URL dispatch for board index and thread views     |
+| =tetosql=        | Structured SQL query execution                    |
+| =phpdotenv=      | Loads =DB_DSN= and environment settings from =.env= |
 
 * License
 
-#+begin_example
-MIT License
-Copyright (c) Naoya Yamashita - https://conao3.com
-https://github.com/conao3/web-simple-2ch/blob/master/LICENSE
-#+end_example
-
-* Author
-
-- Naoya Yamashita ([[https://github.com/conao3][conao3]])
+Licensed under the [[file:LICENSE][Apache-2.0]] License. Copyright (c) conao3.
