@@ -1,7 +1,7 @@
 {
     "name": "conao3/simple-2ch",
     "description": "Simple 2ch build by PHP",
-    "license": "MIT",
+    "license": "Apache-2.0",
     "authors": [
         {
             "name": "Naoya Yamashita",
